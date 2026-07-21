@@ -5,9 +5,9 @@ import phFlag from "url:../images/svg/ph-flag.svg";
 export function Introduction() {
     return (
         <div className="profile-overview__intro">
-            <p className="profile-overview__eyebrow">Developer • product-minded • curious</p>
+            <p className="profile-overview__eyebrow">Developer • collaborative • curious</p>
             <p className="profile-overview__lead">
-                I build thoughtful web experiences and enjoy helping teams ship reliable features with care.
+                I build meaningful web experiences and enjoy helping teams deliver reliable features with thoughtfully.
             </p>
             <p>
                 Hi! Kumusta?
@@ -27,11 +27,7 @@ export function Introduction() {
             <p>I’m an experienced software developer. My professional background is mostly on front-end web development, but I’ve also worked on server-side development with Ruby on Rails, PHP, and JavaScript.</p>
             <p>I’m comfortable figuring out legacy applications and adding features to them. Most of my early assignments in companies followed that path.</p>
             <p>Right now, I’m on a career break to focus on my children.</p>
-            <ul className="profile-overview__highlights">
-                <li>Front-end development with a strong product lens</li>
-                <li>Legacy application maintenance and feature delivery</li>
-                <li>Experience across Ruby on Rails, PHP, and JavaScript</li>
-            </ul>
+            <p>If you want to know more about my employment history, please have a read below.</p>
             <p>And thank you for your time!
                 <span className="waving-hand">
                     <img src={handWave} alt="hand waving" />
