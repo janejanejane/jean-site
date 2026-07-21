@@ -1,2 +1,3 @@
 # jean-site
-jean in 2024
+
+_Last updated: AUTO_
