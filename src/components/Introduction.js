@@ -7,7 +7,7 @@ export function Introduction() {
         <div className="profile-overview__intro">
             <p className="profile-overview__eyebrow">Developer • collaborative • curious</p>
             <p className="profile-overview__lead">
-                I build meaningful web experiences and enjoy helping teams deliver reliable features with thoughtfully.
+                I build meaningful web experiences and enjoy helping teams deliver reliable features thoughtfully.
             </p>
             <p>
                 Hi! Kumusta?
