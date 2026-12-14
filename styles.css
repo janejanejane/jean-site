@@ -12,8 +12,8 @@
     --shadow: 0 12px 30px rgba(36, 49, 63, 0.08);
     --max-width: 1080px;
     --font-body: "Space Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    --font-display: "VT323", "Courier New", monospace;
-    --font-pixel: "Silkscreen", ui-monospace, monospace;
+    --font-display: "Englebert", "Trebuchet MS", sans-serif;
+    --font-pixel: "Basic", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 
 *,
