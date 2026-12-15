@@ -102,7 +102,7 @@ function renderSkills(skills, work) {
             })
             .slice(0, 2);
 
-        const card = element("article", "card");
+        const card = element("article", "card window window--card");
         const head = element("div", "card__head");
         head.append(element("h3", "", skill.name));
         if (skill.level) {
@@ -124,6 +124,11 @@ function renderSkills(skills, work) {
             card.append(list);
         }
 
+        const inner = element("div", "window__body card__body");
+        while (card.firstChild) {
+            inner.append(card.firstChild);
+        }
+        card.append(windowBar(skill.name || "skill"), inner);
         grid.append(card);
     });
 }
@@ -158,7 +163,7 @@ function renderProjects(work) {
     }
 
     projects.forEach((entry, name) => {
-        const card = element("article", "card");
+        const card = element("article", "card window window--card");
         card.append(element("h3", "", name));
 
         if (entry.technologies.length) {
@@ -169,8 +174,32 @@ function renderProjects(work) {
         const list = element("ul", "highlights");
         entry.achievements.forEach((text) => list.append(element("li", "", shorten(text, 210))));
         card.append(list);
+        const inner = element("div", "window__body card__body");
+        while (card.firstChild) {
+            inner.append(card.firstChild);
+        }
+        card.append(windowBar(name), inner);
         grid.append(card);
     });
+}
+
+function windowBar(title) {
+    const bar = element("div", "window__titlebar window__titlebar--small");
+    bar.append(element("span", "window__title", title));
+    const controls = element("div", "window__controls", "");
+    controls.setAttribute("aria-hidden", "true");
+    controls.append(element("span"), element("span"), element("span"));
+    bar.append(controls);
+    return bar;
+}
+
+function wrapCard(card, title) {
+    const inner = element("div", "window__body card__body");
+    while (card.firstChild) {
+        inner.append(card.firstChild);
+    }
+    card.append(windowBar(title), inner);
+    return card;
 }
 
 function renderAbout(data) {
@@ -178,7 +207,7 @@ function renderAbout(data) {
     const education = (data.education || [])[0];
 
     if (education) {
-        const card = element("article", "card info-card");
+        const card = element("article", "card info-card window window--card");
         card.append(element("h3", "", "Education"));
         card.append(element("p", "", [education.studyType, education.area].filter(Boolean).join(" in ")));
         const school = element("p", "");
@@ -186,12 +215,12 @@ function renderAbout(data) {
             ? externalLink(education.institution || education.url, education.url)
             : document.createTextNode(education.institution || ""));
         card.append(school);
-        grid.append(card);
+        grid.append(wrapCard(card, "education"));
     }
 
     const award = (data.awards || [])[0];
     if (award) {
-        const card = element("article", "card info-card");
+        const card = element("article", "card info-card window window--card");
         card.append(element("h3", "", "Recognition"));
         const title = element("p", "");
         title.append(award.url
@@ -204,28 +233,28 @@ function renderAbout(data) {
         if (award.summary) {
             card.append(element("p", "", shorten(award.summary, 220)));
         }
-        grid.append(card);
+        grid.append(wrapCard(card, "recognition"));
     }
 
     const languages = data.languages || [];
     if (languages.length) {
-        const card = element("article", "card info-card");
+        const card = element("article", "card info-card window window--card");
         card.append(element("h3", "", "Languages"));
         const list = element("ul", "languages");
         languages.forEach((language) => list.append(element("li", "", `${language.language} — ${language.fluency}`)));
         card.append(list);
-        grid.append(card);
+        grid.append(wrapCard(card, "languages"));
     }
 
     const interests = data.interests || [];
     if (interests.length) {
-        const card = element("article", "card info-card");
+        const card = element("article", "card info-card window window--card");
         card.append(element("h3", "", "Outside work"));
         interests.forEach((interest) => {
             card.append(element("p", "", interest.name));
             card.append(chipList(interest.keywords || [], "chips--soft"));
         });
-        grid.append(card);
+        grid.append(wrapCard(card, "interests"));
     }
 
     if (!grid.children.length) {

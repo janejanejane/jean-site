@@ -19,14 +19,22 @@
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header">
-        <div class="site-header__inner">
-            <a class="site-header__brand" href="#top">Jean Ambait<span aria-hidden="true">.</span></a>
-            <nav class="site-nav" aria-label="Primary">
-                <a href="#skills">Skills</a>
-                <a href="#projects">Projects</a>
-                <a href="#about">About</a>
-                <a href="#contact">Contact</a>
-            </nav>
+        <div class="site-header__inner window">
+            <div class="window__titlebar">
+                <span class="window__title">jean_ambait.portfolio</span>
+                <div class="window__controls" aria-hidden="true">
+                    <span></span><span></span><span></span>
+                </div>
+            </div>
+            <div class="menu-bar">
+                <a class="site-header__brand" href="#top">Jean Ambait<span aria-hidden="true">.</span></a>
+                <nav class="site-nav" aria-label="Primary">
+                    <a href="#skills">Skills</a>
+                    <a href="#projects">Projects</a>
+                    <a href="#about">About</a>
+                    <a href="#contact">Contact</a>
+                </nav>
+            </div>
         </div>
     </header>
 
@@ -36,59 +44,110 @@
         </noscript>
         <p class="notice" id="status" role="status" hidden></p>
 
-        <section class="hero" id="top" aria-labelledby="hero-title">
-            <div class="hero__content">
-                <p class="eyebrow" id="hero-meta"></p>
-                <h1 id="hero-title"></h1>
-                <p class="hero__lead" id="hero-lead"></p>
-                <div class="hero__actions">
-                    <a class="button button--primary" href="#skills">Explore skills</a>
-                    <a class="button button--ghost" href="#contact">Get in touch</a>
+        <section class="hero window" id="top" aria-labelledby="hero-title">
+            <div class="window__titlebar">
+                <span class="window__title">profile.exe</span>
+                <div class="window__controls" aria-hidden="true">
+                    <span></span><span></span><span></span>
                 </div>
             </div>
-            <div class="hero__media">
-                <img src="./assets/light-img.png" width="426" height="640" alt="Illustrated portrait of Jean Ambait">
+            <div class="window__body hero__body">
+                <div class="hero__content">
+                    <p class="eyebrow" id="hero-meta"></p>
+                    <h1 id="hero-title"></h1>
+                    <p class="hero__lead" id="hero-lead"></p>
+                    <div class="hero__actions">
+                        <a class="button button--primary" href="#skills">Explore skills</a>
+                        <a class="button button--ghost" href="#contact">Get in touch</a>
+                    </div>
+                </div>
+                <figure class="hero__media portrait-window">
+                    <div class="window__titlebar window__titlebar--small">
+                        <span class="window__title">portrait.bmp</span>
+                        <div class="window__controls" aria-hidden="true">
+                            <span></span><span></span><span></span>
+                        </div>
+                    </div>
+                    <div class="portrait-window__body">
+                        <img src="./assets/light-img.png" width="426" height="640" alt="Illustrated portrait of Jean Ambait">
+                    </div>
+                    <figcaption class="portrait-window__caption">Jean Ambait // Auckland, NZ</figcaption>
+                </figure>
             </div>
         </section>
 
-        <section class="section" id="skills" aria-labelledby="skills-title">
-            <div class="section__intro">
-                <p class="eyebrow">What I bring</p>
-                <h2 id="skills-title">Skills, with receipts</h2>
-                <p>Every category pairs the tools I know with examples drawn from real work, rather than a job-by-job timeline.</p>
+        <section class="section window" id="skills" aria-labelledby="skills-title">
+            <div class="window__titlebar">
+                <span class="window__title">skills.dat</span>
+                <div class="window__controls" aria-hidden="true">
+                    <span></span><span></span><span></span>
+                </div>
             </div>
-            <div class="card-grid" id="skill-grid"></div>
+            <div class="window__body">
+                <div class="section__intro">
+                    <p class="eyebrow">What I bring</p>
+                    <h2 id="skills-title">Skills, with receipts</h2>
+                    <p>Every category pairs the tools I know with examples drawn from real work, rather than a job-by-job timeline.</p>
+                </div>
+                <div class="card-grid" id="skill-grid"></div>
+            </div>
         </section>
 
-        <section class="section section--tinted" id="projects" aria-labelledby="projects-title">
-            <div class="section__intro">
-                <p class="eyebrow">Selected work</p>
-                <h2 id="projects-title">Things I have built</h2>
-                <p>Projects and the outcomes they were about, pulled straight from the resume data.</p>
+        <section class="section window window--tinted" id="projects" aria-labelledby="projects-title">
+            <div class="window__titlebar">
+                <span class="window__title">projects.log</span>
+                <div class="window__controls" aria-hidden="true">
+                    <span></span><span></span><span></span>
+                </div>
             </div>
-            <div class="card-grid" id="project-grid"></div>
+            <div class="window__body">
+                <div class="section__intro">
+                    <p class="eyebrow">Selected work</p>
+                    <h2 id="projects-title">Things I have built</h2>
+                    <p>Projects and the outcomes they were about, pulled straight from the resume data.</p>
+                </div>
+                <div class="card-grid" id="project-grid"></div>
+            </div>
         </section>
 
-        <section class="section" id="about" aria-labelledby="about-title">
-            <div class="section__intro">
-                <p class="eyebrow">A little more</p>
-                <h2 id="about-title">Beyond the code</h2>
+        <section class="section window" id="about" aria-labelledby="about-title">
+            <div class="window__titlebar">
+                <span class="window__title">about.txt</span>
+                <div class="window__controls" aria-hidden="true">
+                    <span></span><span></span><span></span>
+                </div>
             </div>
-            <div class="card-grid" id="about-grid"></div>
+            <div class="window__body">
+                <div class="section__intro">
+                    <p class="eyebrow">A little more</p>
+                    <h2 id="about-title">Beyond the code</h2>
+                </div>
+                <div class="card-grid" id="about-grid"></div>
+            </div>
         </section>
 
-        <section class="section section--contact" id="contact" aria-labelledby="contact-title">
-            <div>
-                <p class="eyebrow">Let's connect</p>
-                <h2 id="contact-title">Open to thoughtful front-end work</h2>
-                <p>I am happy to talk through UI architecture, legacy modernisation, or team-friendly delivery.</p>
+        <section class="section window window--contact" id="contact" aria-labelledby="contact-title">
+            <div class="window__titlebar">
+                <span class="window__title">contact.ini</span>
+                <div class="window__controls" aria-hidden="true">
+                    <span></span><span></span><span></span>
+                </div>
             </div>
-            <ul class="contact-links" id="contact-links"></ul>
+            <div class="window__body section--contact__body">
+                <div>
+                    <p class="eyebrow">Let's connect</p>
+                    <h2 id="contact-title">Open to thoughtful front-end work</h2>
+                    <p>I am happy to talk through UI architecture, legacy modernisation, or team-friendly delivery.</p>
+                </div>
+                <ul class="contact-links" id="contact-links"></ul>
+            </div>
         </section>
     </main>
 
-    <footer class="site-footer">
-        <p>&copy; <span id="year"></span> Jean Ambait. Built with plain HTML, CSS and JavaScript.</p>
+    <footer class="site-footer status-bar" aria-label="Status bar">
+        <p class="status-bar__item">&copy; <span id="year"></span> Jean Ambait</p>
+        <p class="status-bar__item status-bar__item--grow">Built with plain HTML, CSS and JavaScript</p>
+        <p class="status-bar__item">Ready</p>
     </footer>
 
     <script src="./main.js" defer></script>
