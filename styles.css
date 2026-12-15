@@ -1,26 +1,26 @@
 :root {
-    --bg: #f7f3ea;
-    --bg-alt: #f2e9d8;
-    --surface: #fffdfa;
-    --ink: #24313f;
-    --muted: #5c6874;
-    --sage: #7a8f7a;
-    --copper: #c97a4a;
-    --copper-soft: #e7c68b;
-    --line: rgba(36, 49, 63, 0.12);
+    --bg: #d7d0bf;
+    --bg-alt: #bfc9c2;
+    --surface: #f3f1e8;
+    --ink: #1f2a33;
+    --muted: #55616a;
+    --sage: #7f9488;
+    --copper: #4f7f86;
+    --copper-soft: #d9c58a;
+    --line: rgba(31, 42, 51, 0.18);
     --radius: 18px;
-    --shadow: 0 12px 30px rgba(36, 49, 63, 0.08);
+    --shadow: 0 12px 30px rgba(31, 42, 51, 0.12);
     --max-width: 1080px;
     --font-body: "Space Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     --font-display: "Englebert", "Trebuchet MS", sans-serif;
     --font-pixel: "Basic", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    --win-face: #f3ead8;
-    --win-face-alt: #efe2c8;
-    --win-edge-light: #fffaf0;
-    --win-edge-dark: #8a7a63;
-    --win-edge-darker: #5f5445;
-    --win-title: #c97a4a;
-    --win-title-text: #fffaf2;
+    --win-face: #d9d3c3;
+    --win-face-alt: #ccc4af;
+    --win-edge-light: #fbf8ef;
+    --win-edge-dark: #6f756f;
+    --win-edge-darker: #3f474b;
+    --win-title: #3f6f86;
+    --win-title-text: #f7f4ea;
 }
 
 *,
@@ -44,7 +44,7 @@ html {
 body {
     background-color: var(--bg-alt);
     background-image:
-        linear-gradient(180deg, rgba(247, 243, 234, 0.92), rgba(242, 233, 216, 0.96)),
+        linear-gradient(180deg, rgba(215, 208, 191, 0.92), rgba(191, 201, 194, 0.96)),
         linear-gradient(90deg, rgba(122, 143, 122, 0.06) 1px, transparent 1px),
         linear-gradient(rgba(122, 143, 122, 0.06) 1px, transparent 1px);
     background-size: auto, 24px 24px, 24px 24px;
@@ -142,7 +142,7 @@ button {
 }
 
 .site-nav a:hover {
-    background: #f8f1df;
+    background: #e6ece8;
 }
 
 .site-nav a:active {
@@ -157,9 +157,9 @@ button {
     max-width: var(--max-width);
     margin: 0.75rem auto;
     padding: 0.75rem 1rem;
-    border: 2px solid #c79a8a;
-    background: #fff5f2;
-    color: #8a3b2b;
+    border: 2px solid #9ca9a2;
+    background: #eef1ee;
+    color: #7a3f35;
 }
 
 .retry-button {
@@ -198,7 +198,7 @@ button {
     gap: 1rem;
     padding: 0.45rem 0.6rem;
     border-bottom: 2px solid var(--win-edge-dark);
-    background: linear-gradient(90deg, #a8613b, var(--win-title));
+    background: linear-gradient(90deg, #2f5f76, var(--win-title));
     color: var(--win-title-text);
 }
 
@@ -270,7 +270,7 @@ button {
     border: 2px solid var(--win-edge-dark);
     border-right-color: var(--win-edge-light);
     border-bottom-color: var(--win-edge-light);
-    background: #fbf7ee;
+    background: #eef1ea;
 }
 
 .portrait-window {
@@ -283,7 +283,7 @@ button {
 
 .portrait-window__body {
     padding: 0.6rem;
-    background: #efe6d3;
+    background: #d7d8cf;
 }
 
 .portrait-window__body img {
@@ -358,7 +358,7 @@ button {
 }
 
 .button:hover {
-    background: #f8f1df;
+    background: #e6ece8;
 }
 
 .button:active {
@@ -370,7 +370,7 @@ button {
 }
 
 .button--primary {
-    background: #e7c68b;
+    background: #d9c58a;
     color: var(--ink);
 }
 
@@ -385,11 +385,11 @@ button {
 }
 
 .window--tinted .window__body {
-    background: #f6f3ea;
+    background: #eceee8;
 }
 
 .window--contact .window__body {
-    background: #f3eee3;
+    background: #e8ebe6;
 }
 
 .section__intro {
@@ -399,7 +399,7 @@ button {
     border: 2px solid var(--win-edge-dark);
     border-right-color: var(--win-edge-light);
     border-bottom-color: var(--win-edge-light);
-    background: #fbf7ee;
+    background: #eef1ea;
 }
 
 .section h2 {
@@ -440,7 +440,7 @@ button {
 .card__body {
     flex: 1;
     padding: 1rem;
-    background: #fffdf8;
+    background: #f7f8f4;
 }
 
 .card__head {
@@ -457,9 +457,9 @@ button {
 .badge {
     flex: none;
     padding: 0.25rem 0.65rem;
-    border: 1px solid #b58a60;
+    border: 1px solid #8a8b73;
     border-radius: 0;
-    background: #f4dfb8;
+    background: #e3d8ad;
     color: var(--ink);
     font-family: var(--font-pixel);
     font-size: 0.7rem;
@@ -488,16 +488,16 @@ button {
 
 .chip {
     padding: 0.3rem 0.65rem;
-    border: 1px solid #ccb089;
+    border: 1px solid #aeb8b1;
     border-radius: 0;
-    background: #f7ead2;
+    background: #e7ece6;
     color: #7a4628;
     font-size: 0.82rem;
 }
 
 .chips--soft .chip {
-    background: #edf1e8;
-    border-color: #afbfaf;
+    background: #dde7e4;
+    border-color: #9fb2ad;
     color: #3f5a41;
 }
 
@@ -559,7 +559,7 @@ button {
 }
 
 .window--contact .eyebrow {
-    color: #9a5b3a;
+    color: #355f72;
 }
 
 .contact-links {
@@ -587,7 +587,7 @@ button {
 }
 
 .contact-link:hover {
-    background: #f8f1df;
+    background: #e6ece8;
 }
 
 .status-bar {
@@ -610,7 +610,7 @@ button {
     border: 2px solid var(--win-edge-dark);
     border-right-color: var(--win-edge-light);
     border-bottom-color: var(--win-edge-light);
-    background: #fbf7ee;
+    background: #eef1ea;
 }
 
 .status-bar__item--grow {
