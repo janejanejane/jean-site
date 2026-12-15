@@ -142,7 +142,10 @@ function renderProjects(work) {
             if (!project.name) {
                 return;
             }
-            const entry = projects.get(project.name) || { technologies: [], achievements: [] };
+            const entry = projects.get(project.name) || { technologies: [], achievements: [], company: "" };
+            if (!entry.company && job.name) {
+                entry.company = job.name;
+            }
             (Array.isArray(project.technologies) ? project.technologies : []).forEach((technology) => {
                 if (!entry.technologies.includes(technology)) {
                     entry.technologies.push(technology);
@@ -158,7 +161,6 @@ function renderProjects(work) {
     });
 
     if (!projects.size) {
-        grid.append(element("p", "empty", "No project details in the resume data."));
         return;
     }
 
@@ -178,7 +180,7 @@ function renderProjects(work) {
         while (card.firstChild) {
             inner.append(card.firstChild);
         }
-        card.append(windowBar(name), inner);
+        card.append(windowBar(entry.company || name), inner);
         grid.append(card);
     });
 }

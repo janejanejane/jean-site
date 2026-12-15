@@ -241,12 +241,12 @@ button {
 }
 
 .window__controls span:nth-child(2)::before {
-    content: "□";
+    content: "\25A1";
     font-size: 10px;
 }
 
 .window__controls span:nth-child(3)::before {
-    content: "×";
+    content: "\00D7";
     font-size: 13px;
     font-weight: 700;
 }
@@ -376,6 +376,18 @@ button {
 
 .button--ghost {
     background: var(--win-face-alt);
+}
+
+.project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.project-summary {
+    margin-top: 0.75rem;
+    color: var(--muted);
+    font-size: 0.92rem;
 }
 
 .section {
