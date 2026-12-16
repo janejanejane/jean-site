@@ -1,13 +1,22 @@
 const DATA_URL = "./public/website-resume.json";
 const INTRO_FALLBACK = "Front-end focused developer who builds maintainable interfaces and enjoys helping teams deliver reliable features thoughtfully.";
 
-const CATEGORY_TERMS = {
-    "Programming Languages": ["JavaScript", "TypeScript", "PHP", "Ruby", "jQuery"],
-    "Web Development": ["React", "Vue", "Angular", "Node.js", "Express", "RoR", "REST", "SCSS", "CSS", "d3.js", "Statamic", "Pardot", "SalesForce", "WordPress"],
-    "Databases": ["PostgreSQL", "MongoDB", "MySQL", "SQL", "Sequelize", "SSRS"]
-};
+const LEVEL_BASE = { Beginner: 25, Intermediate: 55, Advanced: 75, Expert: 95 };
+const TECH_WEIGHT = 3;
+const PROOF_WEIGHT = 2;
+const TECH_CAP = 15;
+const PROOF_CAP = 10;
 
-const status = document.getElementById("status");
+const TOOL_TERMS = ["Git", "GitHub", "GitLab", "Bitbucket", "JIRA", "Confluence", "Trello", "Vagrant", "Salt", "Google Analytics", "Excel", "WinSCP", "WAMP", "TortoiseSVN", "LESS", "npm"];
+
+const SKILL_GROUPS = [
+    { name: "Programming Languages", terms: ["JavaScript", "TypeScript", "PHP", "Ruby", "jQuery", "Java"] },
+    { name: "Web Development", terms: ["React", "Vue", "Angular", "Node.js", "Express", "RoR", "REST", "SCSS", "CSS", "d3.js", "Statamic", "Pardot", "SalesForce", "WordPress", "Spring Boot", "LESS"] },
+    { name: "Databases", terms: ["PostgreSQL", "MongoDB", "MySQL", "SQL", "Sequelize", "SSRS"] },
+    { name: "Tools & Workflow", terms: TOOL_TERMS, kind: "tools" }
+];
+
+const statusEl = document.getElementById("status");
 
 function element(tag, className, value) {
     const node = document.createElement(tag);
@@ -41,11 +50,6 @@ function chipList(items, modifier = "") {
     return list;
 }
 
-function matches(value, terms) {
-    const text = String(value).toLowerCase();
-    return terms.some((term) => text.includes(String(term).toLowerCase()));
-}
-
 function shorten(value, limit = 170) {
     const clean = String(value).replace(/\s+/g, " ").trim();
     if (clean.length <= limit) {
@@ -56,9 +60,15 @@ function shorten(value, limit = 170) {
     return `${cut.slice(0, boundary > limit / 2 ? boundary : limit)}…`;
 }
 
-function collectEvidence(work) {
+function matches(value, terms) {
+    const text = String(value).toLowerCase();
+    return terms.some((term) => text.includes(String(term).toLowerCase()));
+}
+
+function collectSkillEvidence(work) {
     const technologies = new Set();
-    const achievements = [];
+    const tools = new Set();
+    const proof = [];
 
     work.forEach((job) => {
         const projects = Array.isArray(job.projects) ? job.projects : [];
@@ -66,71 +76,109 @@ function collectEvidence(work) {
             ...(Array.isArray(job.technologies) ? job.technologies : []),
             ...projects.flatMap((project) => Array.isArray(project.technologies) ? project.technologies : [])
         ];
-        jobTechnologies.forEach((technology) => technologies.add(technology));
+        jobTechnologies.forEach((value) => {
+            if (matches(value, TOOL_TERMS)) {
+                tools.add(value);
+            } else {
+                technologies.add(value);
+            }
+        });
 
-        const jobAchievements = [
+        const jobProof = [
             ...(Array.isArray(job.achievements) ? job.achievements : []),
-            ...projects.flatMap((project) => Array.isArray(project.achievements) ? project.achievements : [])
+            ...(Array.isArray(job.highlights) ? job.highlights : []),
+            ...projects.flatMap((project) => [
+                ...(Array.isArray(project.achievements) ? project.achievements : []),
+                ...(Array.isArray(project.highlights) ? project.highlights : [])
+            ])
         ];
-        jobAchievements.forEach((text) => achievements.push({ text, technologies: jobTechnologies }));
+        jobProof.filter(Boolean).forEach((text) => proof.push({ text, technologies: jobTechnologies }));
     });
 
-    return { technologies: [...technologies], achievements };
+    return { technologies: [...technologies], tools: [...tools], proof };
 }
 
-function renderSkills(skills, work) {
-    const grid = document.getElementById("skill-grid");
-    const evidence = collectEvidence(work);
+function computeSkillScore(group, skills, evidence) {
+    const skill = skills.find((item) => item.name === group.name);
+    const level = (skill && skill.level) || "Not specified";
+    const base = LEVEL_BASE[skill && skill.level] ?? 40;
+    const source = group.kind === "tools" ? evidence.tools : evidence.technologies;
+    const matchedItems = source.filter((value) => matches(value, group.terms));
+    const matchedProof = evidence.proof.filter((item) => (
+        matches(item.text, group.terms) || item.technologies.some((value) => matches(value, group.terms))
+    ));
 
-    if (!skills.length) {
-        grid.append(element("p", "empty", "No skills listed in the resume data."));
+    const techBoost = Math.min(matchedItems.length * TECH_WEIGHT, TECH_CAP);
+    const proofBoost = Math.min(matchedProof.length * PROOF_WEIGHT, PROOF_CAP);
+    const score = Math.min(100, base + techBoost + proofBoost);
+
+    return { name: group.name, level, base, matchedItems, matchedProof, techBoost, proofBoost, score };
+}
+
+function renderSkillsChart(skills, work) {
+    const chart = document.getElementById("skills-chart");
+    if (!chart) {
         return;
     }
 
-    skills.forEach((skill) => {
-        const terms = CATEGORY_TERMS[skill.name] || skill.keywords || [];
-        const tools = evidence.technologies.filter((technology) => matches(technology, terms)).slice(0, 12);
-        const seen = new Set();
-        const highlights = evidence.achievements
-            .filter((item) => matches(item.text, terms) || item.technologies.some((technology) => matches(technology, terms)))
-            .filter((item) => {
-                if (seen.has(item.text)) {
-                    return false;
-                }
-                seen.add(item.text);
-                return true;
-            })
-            .slice(0, 2);
+    const evidence = collectSkillEvidence(work);
+    const rows = SKILL_GROUPS.map((group) => computeSkillScore(group, skills, evidence));
 
-        const card = element("article", "card window window--card");
-        const head = element("div", "card__head");
-        head.append(element("h3", "", skill.name));
-        if (skill.level) {
-            head.append(element("span", "badge", skill.level));
-        }
-        card.append(head);
-        card.append(element("p", "card__label", "Core skills"));
-        card.append(chipList(skill.keywords || []));
+    rows.forEach((row) => {
+        const item = element("div", "skill-bar");
+        item.style.margin = "12px 0";
 
-        if (tools.length) {
-            card.append(element("p", "card__label", "Tools used"));
-            card.append(chipList(tools, "chips--soft"));
-        }
+        const head = element("div", "skill-bar__head");
+        head.style.display = "flex";
+        head.style.justifyContent = "space-between";
+        head.style.gap = "12px";
+        head.style.font = "14px/1.4 'Space Mono', monospace";
+        head.append(element("span", "skill-bar__name", row.name));
+        head.append(element("span", "skill-bar__value", `${row.score}%`));
+        item.append(head);
 
-        if (highlights.length) {
-            card.append(element("p", "card__label", "In practice"));
-            const list = element("ul", "highlights");
-            highlights.forEach((item) => list.append(element("li", "", shorten(item.text))));
-            card.append(list);
-        }
+        const track = element("div", "skill-bar__track");
+        track.setAttribute("role", "img");
+        track.setAttribute("aria-label", `${row.name}: ${row.score} percent`);
+        track.style.height = "14px";
+        track.style.border = "1px solid #222";
+        track.style.background = "#e7e1d2";
+        track.style.marginTop = "4px";
 
-        const inner = element("div", "window__body card__body");
-        while (card.firstChild) {
-            inner.append(card.firstChild);
-        }
-        card.append(windowBar(skill.name || "skill"), inner);
-        grid.append(card);
+        const fill = element("div", "skill-bar__fill");
+        fill.style.width = `${row.score}%`;
+        fill.style.height = "100%";
+        fill.style.background = "#5f7f67";
+        track.append(fill);
+        item.append(track);
+
+        const itemLabel = row.name === "Tools & Workflow" ? "tools" : "tech";
+        const detailNode = element("p", "skill-bar__detail", `Base ${row.base} (${row.level}) · ${itemLabel} ${row.matchedItems.length} (+${row.techBoost}) · proof ${row.matchedProof.length} (+${row.proofBoost})`);
+        detailNode.style.margin = "4px 0 0";
+        detailNode.style.font = "12px/1.4 'Space Mono', monospace";
+        detailNode.style.color = "#444";
+        item.append(detailNode);
+
+        const itemsNode = element("p", "skill-bar__items", `${itemLabel === "tools" ? "Tools" : "Tech"}: ${row.matchedItems.join(", ") || "none"}`);
+        itemsNode.style.margin = "2px 0 0";
+        itemsNode.style.font = "12px/1.5 'Space Mono', monospace";
+        itemsNode.style.color = "#555";
+        item.append(itemsNode);
+
+        chart.append(item);
     });
+
+    const legend = element("div", "skills-legend");
+    legend.style.marginTop = "16px";
+    legend.style.paddingTop = "10px";
+    legend.style.borderTop = "1px solid #999";
+    legend.style.font = "12px/1.6 'Space Mono', monospace";
+    legend.style.color = "#444";
+    legend.append(element("p", "", `Score = base + tech/tools×${TECH_WEIGHT} (cap ${TECH_CAP}) + proof×${PROOF_WEIGHT} (cap ${PROOF_CAP}), max 100.`));
+    legend.append(element("p", "", "Base = declared resume level: Beginner 25, Intermediate 55, Advanced 75, Expert 95. If a category has no level in resume data, base defaults to 40 (\"missing\")."));
+    legend.append(element("p", "", "Tech/tools = distinct matching items found in work/project technologies. Proof = matching achievement/highlight mentions in work/project history."));
+    Array.from(legend.children).forEach((child) => { child.style.margin = "0 0 4px"; });
+    chart.append(legend);
 }
 
 function renderProjects(work) {
@@ -195,12 +243,12 @@ function windowBar(title) {
     return bar;
 }
 
-function wrapCard(card, title) {
+function cardBody(card) {
     const inner = element("div", "window__body card__body");
     while (card.firstChild) {
         inner.append(card.firstChild);
     }
-    card.append(windowBar(title), inner);
+    card.append(inner);
     return card;
 }
 
@@ -217,7 +265,7 @@ function renderAbout(data) {
             ? externalLink(education.institution || education.url, education.url)
             : document.createTextNode(education.institution || ""));
         card.append(school);
-        grid.append(wrapCard(card, "education"));
+        grid.append(cardBody(card));
     }
 
     const award = (data.awards || [])[0];
@@ -235,7 +283,7 @@ function renderAbout(data) {
         if (award.summary) {
             card.append(element("p", "", shorten(award.summary, 220)));
         }
-        grid.append(wrapCard(card, "recognition"));
+        grid.append(cardBody(card));
     }
 
     const languages = data.languages || [];
@@ -245,7 +293,7 @@ function renderAbout(data) {
         const list = element("ul", "languages");
         languages.forEach((language) => list.append(element("li", "", `${language.language} — ${language.fluency}`)));
         card.append(list);
-        grid.append(wrapCard(card, "languages"));
+        grid.append(cardBody(card));
     }
 
     const interests = data.interests || [];
@@ -256,7 +304,7 @@ function renderAbout(data) {
             card.append(element("p", "", interest.name));
             card.append(chipList(interest.keywords || [], "chips--soft"));
         });
-        grid.append(wrapCard(card, "interests"));
+        grid.append(cardBody(card));
     }
 
     if (!grid.children.length) {
@@ -296,17 +344,17 @@ function render(data) {
     setText("hero-meta", [label, location.city && `${location.city}, ${location.countryCode || ""}`.trim()].filter(Boolean).join(" · "));
     document.getElementById("year").textContent = String(new Date().getFullYear());
 
-    renderSkills(data.skills || [], data.work || []);
+    renderSkillsChart(data.skills || [], data.work || []);
     renderProjects(data.work || []);
     renderAbout(data);
     renderContacts(basics.profiles || []);
 
-    status.hidden = true;
+    statusEl.hidden = true;
 }
 
 async function load() {
-    status.replaceChildren();
-    status.hidden = true;
+    statusEl.replaceChildren();
+    statusEl.hidden = true;
 
     try {
         const response = await fetch(DATA_URL);
@@ -315,12 +363,12 @@ async function load() {
         }
         render(await response.json());
     } catch (error) {
-        status.hidden = false;
-        status.append(document.createTextNode(`Could not load resume data (${error.message}). `));
+        statusEl.hidden = false;
+        statusEl.append(document.createTextNode(`Could not load resume data (${error.message}). `));
         const retry = element("button", "retry-button", "Try again");
         retry.type = "button";
         retry.addEventListener("click", load);
-        status.append(retry);
+        statusEl.append(retry);
     }
 }
 

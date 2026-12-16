@@ -29,11 +29,11 @@
             <div class="menu-bar">
                 <a class="site-header__brand" href="#top">Jean Ambait<span aria-hidden="true">.</span></a>
                 <nav class="site-nav" aria-label="Primary">
-                    <a href="#skills">Skills</a>
                     <a href="#projects">Projects</a>
                     <a href="#personal-projects">Personal</a>
                     <a href="#about">About</a>
                     <a href="#contact">Contact</a>
+                    <a href="./resume.html">Resume</a>
                 </nav>
             </div>
         </div>
@@ -41,7 +41,7 @@
 
     <main id="main">
         <noscript>
-            <p class="notice">This page loads content from the resume JSON with JavaScript. Please enable JavaScript to view it.</p>
+            <p class="notice">This page loads content with JavaScript. Please enable JavaScript to view it.</p>
         </noscript>
         <p class="notice" id="status" role="status" hidden></p>
 
@@ -58,8 +58,8 @@
                     <h1 id="hero-title"></h1>
                     <p class="hero__lead" id="hero-lead"></p>
                     <div class="hero__actions">
-                        <a class="button button--primary" href="#skills">Explore skills</a>
-                        <a class="button button--ghost" href="#contact">Get in touch</a>
+                        <a class="button button--primary" href="#projects">See projects</a>
+                        <a class="button button--ghost" href="./resume.html">View resume</a>
                     </div>
                 </div>
                 <figure class="hero__media portrait-window">
@@ -77,7 +77,7 @@
             </div>
         </section>
 
-        <section class="section window" id="skills" aria-labelledby="skills-title">
+        <section class="section window" id="skills-snapshot" aria-labelledby="skills-snapshot-title">
             <div class="window__titlebar">
                 <span class="window__title">skills.dat</span>
                 <div class="window__controls" aria-hidden="true">
@@ -86,11 +86,11 @@
             </div>
             <div class="window__body">
                 <div class="section__intro">
-                    <p class="eyebrow">What I bring</p>
-                    <h2 id="skills-title">Skills, with receipts</h2>
-                    <p>Every category pairs the tools I know with examples drawn from real work, rather than a job-by-job timeline.</p>
+                    <p class="eyebrow">Snapshot</p>
+                    <h2 id="skills-snapshot-title">Skills</h2>
+                    <p>Computed from resume level, matching technologies/tools, and supporting work evidence.</p>
                 </div>
-                <div class="card-grid" id="skill-grid"></div>
+                <div id="skills-chart"></div>
             </div>
         </section>
 
@@ -105,7 +105,7 @@
                 <div class="section__intro">
                     <p class="eyebrow">Selected work</p>
                     <h2 id="projects-title">Things I have built</h2>
-                    <p>Projects and the outcomes they were about, pulled straight from the resume data.</p>
+                    <p>Projects and the outcomes they were about, pulled straight from the resume data. <a href="./resume.html">See full resume details</a>.</p>
                 </div>
                 <div class="card-grid" id="project-grid"></div>
             </div>
@@ -126,12 +126,6 @@
                 </div>
                 <div class="card-grid">
                     <article class="card window window--card">
-                        <div class="window__titlebar window__titlebar--small">
-                            <span class="window__title">Movie Night</span>
-                            <div class="window__controls" aria-hidden="true">
-                                <span></span><span></span><span></span>
-                            </div>
-                        </div>
                         <div class="window__body card__body">
                             <h3>Movie Night</h3>
                             <p class="project-summary">A minimal, dependency-free web app for tracking movies watched on Saturdays. No framework, no build step.</p>

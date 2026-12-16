@@ -139,8 +139,12 @@
 				"Confluence",
 				"Vagrant",
 				"Salt",
+                "javaScript",
 				"jQuery",
-				"Google Analytics"
+				"Google Analytics",
+                "d3.js",
+                "React",
+                "SCSS"
 			]
 		},
 		{
@@ -163,7 +167,8 @@
 				"JIRA",
 				"Google Analytics",
 				"TortoiseSVN",
-				"WinSCP"
+				"WinSCP",
+                "PHP"
 			]
 		},
 		{
@@ -187,7 +192,9 @@
 				"Git",
 				"Trello",
 				"GitLab",
-				"PostgreSQL"
+				"PostgreSQL",
+                "RoR",
+                "Ruby"
 			]
 		},
 		{
@@ -206,7 +213,11 @@
 			"technologies": [
 				"Git",
 				"Github",
-				"Trello"
+				"Trello",
+                "Angular 1",
+                "Node.js",
+                "Express",
+                "Sequelize"
 			]
 		},
 		{
@@ -242,6 +253,11 @@
 			"achievements": [
 				"Maintained mobile content services, including QUEST Broadcasting's Textline and various SMS raffle services, using MySQL queries.",
 				"Developed an internal polling site for a leading newspaper company using PHP, jQuery, CSS, and JavaScript."
+			],
+			"technologies": [
+				"PHP",
+				"jQuery",
+                "mySQL"
 			]
 		}
 	],
@@ -283,7 +299,11 @@
 				"Node.js",
 				"Express",
 				"RoR",
-				"REST APIs"
+				"REST APIs",
+                "jQuery",
+                "HTML",
+                "CSS",
+                "SCSS"
 			]
 		},
 		{
