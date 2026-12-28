@@ -139,12 +139,12 @@
 				"Confluence",
 				"Vagrant",
 				"Salt",
-                "javaScript",
+				"javaScript",
 				"jQuery",
 				"Google Analytics",
-                "d3.js",
-                "React",
-                "SCSS"
+				"d3.js",
+				"React",
+				"SCSS"
 			]
 		},
 		{
@@ -168,7 +168,7 @@
 				"Google Analytics",
 				"TortoiseSVN",
 				"WinSCP",
-                "PHP"
+				"PHP"
 			]
 		},
 		{
@@ -193,8 +193,8 @@
 				"Trello",
 				"GitLab",
 				"PostgreSQL",
-                "RoR",
-                "Ruby"
+				"RoR",
+				"Ruby"
 			]
 		},
 		{
@@ -214,10 +214,10 @@
 				"Git",
 				"Github",
 				"Trello",
-                "Angular 1",
-                "Node.js",
-                "Express",
-                "Sequelize"
+				"Angular 1",
+				"Node.js",
+				"Express",
+				"Sequelize"
 			]
 		},
 		{
@@ -226,7 +226,7 @@
 			"location": "Makati, PH",
 			"description": "A leading Microsoft Gold Certified Partner specializing in advanced technology and learning solutions using Microsoft products.",
 			"position": "SharePoint Consultant",
-            "url": "https://www.wizardsgroup.com/",
+			"url": "https://www.wizardsgroup.com/",
 			"startDate": "2010-04",
 			"endDate": "2012-12",
 			"summary": "I was a team member responsible for the development and enhancement of SharePoint sites, and for supporting QA efforts on a .NET engagement application.",
@@ -246,7 +246,7 @@
 			"location": "Mandaluyong, PH",
 			"description": "An SMS content provider delivering promotions to all major mobile networks in the Philippines via SMS code 2948.",
 			"position": "Junior Developer / Service Quality Assurance",
-            "url": "https://mymegamobile.com/",
+			"url": "https://mymegamobile.com/",
 			"startDate": "2009-07",
 			"endDate": "2010-04",
 			"summary": "I was part of the team and my responsibility was maintaining mobile content services and developing an internal polling site, utilizing various web technologies.",
@@ -257,7 +257,7 @@
 			"technologies": [
 				"PHP",
 				"jQuery",
-                "mySQL"
+				"mySQL"
 			]
 		}
 	],
@@ -300,10 +300,10 @@
 				"Express",
 				"RoR",
 				"REST APIs",
-                "jQuery",
-                "HTML",
-                "CSS",
-                "SCSS"
+				"jQuery",
+				"HTML",
+				"CSS",
+				"SCSS"
 			]
 		},
 		{
@@ -350,7 +350,7 @@
 	"personalProjects": [
 		{
 			"name": "Movie Night",
-			"summary": "A minimal, dependency-free web app for tracking movies watched on Saturdays. No framework, no build step.",
+			"summary": "A full-stack app for tracking movies watched on Saturdays: vanilla HTML/CSS/JS frontend on Cloudflare Workers + D1 + Workers AI + OMDb. No framework, no build step.",
 			"technologies": [
 				"HTML",
 				"CSS",
