@@ -126,13 +126,8 @@ function renderSkillsChart(skills, work) {
 
     rows.forEach((row) => {
         const item = element("div", "skill-bar");
-        item.style.margin = "12px 0";
 
         const head = element("div", "skill-bar__head");
-        head.style.display = "flex";
-        head.style.justifyContent = "space-between";
-        head.style.gap = "12px";
-        head.style.font = "14px/1.4 'Space Mono', monospace";
         head.append(element("span", "skill-bar__name", row.name));
         head.append(element("span", "skill-bar__value", `${row.score}%`));
         item.append(head);
@@ -140,44 +135,26 @@ function renderSkillsChart(skills, work) {
         const track = element("div", "skill-bar__track");
         track.setAttribute("role", "img");
         track.setAttribute("aria-label", `${row.name}: ${row.score} percent`);
-        track.style.height = "14px";
-        track.style.border = "1px solid #222";
-        track.style.background = "#e7e1d2";
-        track.style.marginTop = "4px";
 
         const fill = element("div", "skill-bar__fill");
         fill.style.width = `${row.score}%`;
-        fill.style.height = "100%";
-        fill.style.background = "#5f7f67";
         track.append(fill);
         item.append(track);
 
         const itemLabel = row.name === "Tools & Workflow" ? "tools" : "tech";
         const detailNode = element("p", "skill-bar__detail", `Base ${row.base} (${row.level}) · ${itemLabel} ${row.matchedItems.length} (+${row.techBoost}) · proof ${row.matchedProof.length} (+${row.proofBoost})`);
-        detailNode.style.margin = "4px 0 0";
-        detailNode.style.font = "12px/1.4 'Space Mono', monospace";
-        detailNode.style.color = "#444";
         item.append(detailNode);
 
         const itemsNode = element("p", "skill-bar__items", `${itemLabel === "tools" ? "Tools" : "Tech"}: ${row.matchedItems.join(", ") || "none"}`);
-        itemsNode.style.margin = "2px 0 0";
-        itemsNode.style.font = "12px/1.5 'Space Mono', monospace";
-        itemsNode.style.color = "#555";
         item.append(itemsNode);
 
         chart.append(item);
     });
 
     const legend = element("div", "skills-legend");
-    legend.style.marginTop = "16px";
-    legend.style.paddingTop = "10px";
-    legend.style.borderTop = "1px solid #999";
-    legend.style.font = "12px/1.6 'Space Mono', monospace";
-    legend.style.color = "#444";
     legend.append(element("p", "", `Score = base + tech/tools×${TECH_WEIGHT} (cap ${TECH_CAP}) + proof×${PROOF_WEIGHT} (cap ${PROOF_CAP}), max 100.`));
     legend.append(element("p", "", "Base = declared resume level: Beginner 25, Intermediate 55, Advanced 75, Expert 95. If a category has no level in resume data, base defaults to 40 (\"missing\")."));
     legend.append(element("p", "", "Tech/tools = distinct matching items found in work/project technologies. Proof = matching achievement/highlight mentions in work/project history."));
-    Array.from(legend.children).forEach((child) => { child.style.margin = "0 0 4px"; });
     chart.append(legend);
 }
 
@@ -213,7 +190,8 @@ function renderProjects(work) {
     }
 
     projects.forEach((entry, name) => {
-        const card = element("article", "card window window--card");
+        const card = element("article", "card");
+        card.append(element("p", "card__company", entry.company || name));
         card.append(element("h3", "", name));
 
         if (entry.technologies.length) {
@@ -224,27 +202,45 @@ function renderProjects(work) {
         const list = element("ul", "highlights");
         entry.achievements.forEach((text) => list.append(element("li", "", shorten(text, 210))));
         card.append(list);
-        const inner = element("div", "window__body card__body");
-        while (card.firstChild) {
-            inner.append(card.firstChild);
-        }
-        card.append(windowBar(entry.company || name), inner);
-        grid.append(card);
+        grid.append(cardBody(card));
     });
 }
 
-function windowBar(title) {
-    const bar = element("div", "window__titlebar window__titlebar--small");
-    bar.append(element("span", "window__title", title));
-    const controls = element("div", "window__controls", "");
-    controls.setAttribute("aria-hidden", "true");
-    controls.append(element("span"), element("span"), element("span"));
-    bar.append(controls);
-    return bar;
+function renderPersonalProjects(projects) {
+    const grid = document.getElementById("personal-project-grid");
+    if (!grid) {
+        return;
+    }
+
+    projects.forEach((project) => {
+        const card = element("article", "card");
+        card.append(element("h3", "", project.name || "Personal project"));
+        if (project.summary) {
+            card.append(element("p", "project-summary", project.summary));
+        }
+        if (Array.isArray(project.technologies) && project.technologies.length) {
+            card.append(element("p", "card__label", "Technologies"));
+            card.append(chipList(project.technologies, "chips--soft"));
+        }
+        if (Array.isArray(project.links) && project.links.length) {
+            card.append(element("p", "card__label", "Links"));
+            const links = element("div", "project-links");
+            project.links.forEach((link) => {
+                if (!link.url) {
+                    return;
+                }
+                const anchor = externalLink(link.label || link.url, link.url);
+                anchor.className = "button button--ghost";
+                links.append(anchor);
+            });
+            card.append(links);
+        }
+        grid.append(cardBody(card));
+    });
 }
 
 function cardBody(card) {
-    const inner = element("div", "window__body card__body");
+    const inner = element("div", "section__body card__body");
     while (card.firstChild) {
         inner.append(card.firstChild);
     }
@@ -257,7 +253,7 @@ function renderAbout(data) {
     const education = (data.education || [])[0];
 
     if (education) {
-        const card = element("article", "card info-card window window--card");
+        const card = element("article", "card info-card");
         card.append(element("h3", "", "Education"));
         card.append(element("p", "", [education.studyType, education.area].filter(Boolean).join(" in ")));
         const school = element("p", "");
@@ -270,7 +266,7 @@ function renderAbout(data) {
 
     const award = (data.awards || [])[0];
     if (award) {
-        const card = element("article", "card info-card window window--card");
+        const card = element("article", "card info-card");
         card.append(element("h3", "", "Recognition"));
         const title = element("p", "");
         title.append(award.url
@@ -288,7 +284,7 @@ function renderAbout(data) {
 
     const languages = data.languages || [];
     if (languages.length) {
-        const card = element("article", "card info-card window window--card");
+        const card = element("article", "card info-card");
         card.append(element("h3", "", "Languages"));
         const list = element("ul", "languages");
         languages.forEach((language) => list.append(element("li", "", `${language.language} — ${language.fluency}`)));
@@ -298,7 +294,7 @@ function renderAbout(data) {
 
     const interests = data.interests || [];
     if (interests.length) {
-        const card = element("article", "card info-card window window--card");
+        const card = element("article", "card info-card");
         card.append(element("h3", "", "Outside work"));
         interests.forEach((interest) => {
             card.append(element("p", "", interest.name));
@@ -346,6 +342,7 @@ function render(data) {
 
     renderSkillsChart(data.skills || [], data.work || []);
     renderProjects(data.work || []);
+    renderPersonalProjects(data.personalProjects || []);
     renderAbout(data);
     renderContacts(basics.profiles || []);
 
@@ -372,4 +369,96 @@ async function load() {
     }
 }
 
+const CHAT_URL = "/api/chat";
+const chatHistory = [];
+
+function appendChatMessage(role, text) {
+    const log = document.getElementById("chat-log");
+    const item = element("li", `chat__message chat__message--${role}`, text);
+    log.append(item);
+    log.scrollTop = log.scrollHeight;
+    return item;
+}
+
+function appendSources(node, sources) {
+    if (!Array.isArray(sources) || !sources.length) {
+        return;
+    }
+    const list = element("ul", "chat__sources");
+    sources.forEach((source) => list.append(element("li", "", source)));
+    node.append(list);
+}
+
+function initChat() {
+    const form = document.getElementById("chat-form");
+    const input = document.getElementById("chat-input");
+    const button = form && form.querySelector("button[type='submit']");
+    const dialog = document.getElementById("chat-dialog");
+    const launch = document.getElementById("chat-launch");
+    const navOpen = document.getElementById("chat-open-nav");
+    const closeButton = document.getElementById("chat-close");
+    if (!form || !input || !button || !dialog) {
+        return;
+    }
+
+    const openChat = () => {
+        if (!dialog.open) {
+            dialog.showModal();
+        }
+        input.focus();
+    };
+    if (launch) {
+        launch.addEventListener("click", openChat);
+    }
+    if (navOpen) {
+        navOpen.addEventListener("click", openChat);
+    }
+    if (closeButton) {
+        closeButton.addEventListener("click", () => dialog.close());
+    }
+    dialog.addEventListener("click", (event) => {
+        if (event.target === dialog) {
+            dialog.close();
+        }
+    });
+
+    form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const message = input.value.trim();
+        if (!message) {
+            return;
+        }
+
+        input.value = "";
+        button.disabled = true;
+        appendChatMessage("user", message);
+        const pending = appendChatMessage("assistant", "Thinking…");
+
+        try {
+            const response = await fetch(CHAT_URL, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ message, history: chatHistory })
+            });
+            const data = await response.json().catch(() => ({}));
+            if (!response.ok) {
+                throw new Error(data.error || `Request failed with ${response.status}`);
+            }
+            const answer = data.answer || "No answer returned.";
+            pending.replaceChildren(document.createTextNode(answer));
+            appendSources(pending, data.sources);
+            chatHistory.push({ role: "user", content: message }, { role: "assistant", content: answer });
+            if (chatHistory.length > 12) {
+                chatHistory.splice(0, chatHistory.length - 12);
+            }
+        } catch (error) {
+            pending.replaceChildren(document.createTextNode(`Could not get an answer (${error.message}). Please try again, or see the resume page.`));
+        } finally {
+            button.disabled = false;
+            input.focus();
+        }
+    });
+}
+
+initChat();
 load();

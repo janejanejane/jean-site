@@ -1,0 +1,22 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate resume data
+        run: node -e "JSON.parse(require('node:fs').readFileSync('public/website-resume.json', 'utf8'))"
+      - name: Check JavaScript syntax
+        run: node --check main.js && node --check resume.js && node --check netlify/functions/chat.mjs && node --check netlify/functions/chat-lib.mjs
+      - name: Run tests
+        run: node --test

@@ -4,7 +4,7 @@
 		"label": "Software Developer",
 		"image": "/light-img.png",
 		"url": "https://jeanambait.com",
-		"overview": "",
+		"overview": "A New Zealand Resident Visa holder with more than a decade of industry experience. My long-term goal is to be a proficient front-end architect and be able to design applications that are scalable and customizable without compromising the integrity and security of the back-end services.",
 		"location": {
 			"city": "Auckland",
 			"countryCode": "NZ",
@@ -345,6 +345,27 @@
 			"name": "Atilio Ranzuglia",
 			"reference": "Jean is a very dedicated developer, always looking to help the team and move the company forward. She is a great person and awesome team player, you can always count on her. I've found on her a very experienced UI developer with strong technical background knowledge, who always looks at options and is able to decide which way to go. This is clearly her passion and I can only thank her for her commitment and dedication.",
 			"url": "https://www.linkedin.com/in/atilio-ranzuglia"
+		}
+	],
+	"personalProjects": [
+		{
+			"name": "Movie Night",
+			"summary": "A minimal, dependency-free web app for tracking movies watched on Saturdays. No framework, no build step.",
+			"technologies": [
+				"HTML",
+				"CSS",
+				"JavaScript"
+			],
+			"links": [
+				{
+					"label": "Live site",
+					"url": "https://movie-nights.jeanambait.com/?data=demo"
+				},
+				{
+					"label": "GitHub",
+					"url": "https://github.com/janejanejane/movie-nights"
+				}
+			]
 		}
 	],
 	"meta": {

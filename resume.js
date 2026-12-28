@@ -1,4 +1,4 @@
-const DATA_URL = "./public/resume.json";
+const DATA_URL = "./public/website-resume.json";
 const statusEl = document.getElementById("status");
 
 function element(tag, className, value) {
