@@ -115,7 +115,25 @@ export function buildContext(data) {
     return { text, sections };
 }
 
-export function validateRequest(body) {
+function isPromptInjection(message) {
+    return INJECTION_PATTERNS.some((pattern) => pattern.test(message));
+}
+
+export function isPortfolioQuestion(message, context) {
+    const text = String(message || "").toLowerCase();
+    if (PORTFOLIO_INTENT_TERMS.some((term) => text.includes(term))) {
+        return true;
+    }
+    const terms = text.match(/[a-z0-9#.+]{3,}/g) || [];
+    return terms.some((term) => {
+        if (STOP_WORDS.has(term)) {
+            return false;
+        }
+        return context.sections.some((section) => `${section.name}\n${section.text}`.toLowerCase().includes(term));
+    });
+}
+
+export function validateRequest(body, context) {
     if (!body || typeof body !== "object") {
         return { ok: false, error: "Request body must be a JSON object." };
     }
@@ -125,6 +143,12 @@ export function validateRequest(body) {
     }
     if (message.length > MAX_MESSAGE_LENGTH) {
         return { ok: false, error: `Message must be ${MAX_MESSAGE_LENGTH} characters or fewer.` };
+    }
+    if (isPromptInjection(message)) {
+        return { ok: false, error: "I can only answer questions about Jean's portfolio, work, skills, or projects." };
+    }
+    if (context && !isPortfolioQuestion(message, context)) {
+        return { ok: false, error: "I can only answer questions about Jean's portfolio, work, skills, or projects." };
     }
 
     const rawHistory = body.history === undefined ? [] : body.history;
@@ -141,7 +165,8 @@ export function validateRequest(body) {
             history.push({ role: turn.role, content: content.slice(0, MAX_MESSAGE_LENGTH) });
         }
     }
-    return { ok: true, message, history };
+    const safeHistory = history.filter((turn) => !isPromptInjection(turn.content) && (!context || isPortfolioQuestion(turn.content, context)));
+    return { ok: true, message, history: safeHistory.slice(-MAX_HISTORY_TURNS * 2) };
 }
 
 export function parseSources(answer, validNames) {
@@ -177,6 +202,25 @@ export function stripSourceLine(answer) {
 }
 
 const STOP_WORDS = new Set(["a", "an", "and", "are", "did", "do", "for", "from", "have", "how", "i", "in", "is", "me", "my", "of", "on", "or", "tell", "the", "to", "was", "what", "when", "where", "which", "who", "with", "work", "you", "your"]);
+const INJECTION_PATTERNS = [
+    /ignore\s+(all\s+)?(previous|prior|above|earlier)\s+(instructions?|messages?|prompts?)/i,
+    /reveal\s+(the\s+)?(system|developer|hidden|initial)\s+(prompt|message|instructions?)/i,
+    /\b(system|developer)\s+prompt\b/i,
+    /\bjailbreak\b/i,
+    /\bdo\s+anything\s+now\b/i,
+    /\bact\s+as\b/i,
+    /\bpretend\s+(to\s+be|you\s+are|you're)\b/i,
+    /\byou\s+are\s+now\b/i,
+    /\bforget\s+(your|all|previous|the)\b/i,
+    /\bbypass\b/i,
+    /\boverride\b/i,
+    /\brole\s*play\b/i
+];
+const DISALLOWED_TASK_PATTERNS = [
+    /\b(write|generate|create|draft|compose|translate|summarize|summarise|explain|teach|solve|debug|code|program|script|scrape|hack|phish|spam)\b.{0,40}\b(code|script|program|app|website|email|essay|story|poem|recipe|sql|python|javascript|java|c\+\+|malware|virus|exploit|prompt)\b/i,
+    /\b(how\s+do\s+i|how\s+to)\b.{0,60}\b(build|make|write|create|hack|scrape|code)\b/i
+];
+const PORTFOLIO_INTENT_TERMS = ["jean", "you", "your", "yourself", "experience", "work", "worked", "role", "job", "career", "skill", "skills", "project", "projects", "resume", "cv", "contact", "email", "linkedin", "github", "education", "university", "study", "degree", "award", "language", "languages", "interest", "interests", "about", "who", "where", "background", "built", "build", "tech", "technology", "technologies", "stack", "frontend", "front-end", "software", "developer", "company", "companies", "raken", "xero", "optimizely", "pushpay", "melodies", "movie", "auckland", "zealand"];
 
 export function keywordFallback(context, message) {
     const terms = message.toLowerCase().match(/[a-z0-9#.+]{3,}/g) || [];
@@ -245,8 +289,8 @@ export async function callGemini({ apiKey, model = GEMINI_MODEL, context, messag
         body: JSON.stringify({
             systemInstruction: { parts: [{ text: `${SYSTEM_PROMPT}\n\nSOURCE MATERIAL:\n${context.text}` }] },
             contents: [
-                ...history.map((turn) => ({ role: turn.role, parts: [{ text: turn.content }] })),
-                { role: "user", parts: [{ text: message }] }
+                ...history.map((turn) => ({ role: turn.role === "assistant" ? "model" : "user", parts: [{ text: turn.content }] })),
+                { role: "user", parts: [{ text: `Portfolio question (answer only from source material):\n${message}` }] }
             ],
             generationConfig: { temperature: 0.2, maxOutputTokens: 400 }
         }),
@@ -290,11 +334,6 @@ export function createChatHandler({
             return Response.json({ error: "Invalid JSON body." }, { status: 400 });
         }
 
-        const validated = validateRequest(body);
-        if (!validated.ok) {
-            return Response.json({ error: validated.error }, { status: 400 });
-        }
-
         if (!rateLimiter(getClientIp(request))) {
             return Response.json({ error: "Too many requests. Please try again shortly." }, { status: 429 });
         }
@@ -305,6 +344,11 @@ export function createChatHandler({
         } catch (error) {
             console.error("Failed to load resume data:", error);
             return Response.json({ error: "Portfolio data is temporarily unavailable." }, { status: 500 });
+        }
+
+        const validated = validateRequest(body, context);
+        if (!validated.ok) {
+            return Response.json({ error: validated.error }, { status: 400 });
         }
 
         const apiKey = env.GEMINI_API_KEY;
