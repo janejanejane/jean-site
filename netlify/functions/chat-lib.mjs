@@ -119,9 +119,18 @@ function isPromptInjection(message) {
     return INJECTION_PATTERNS.some((pattern) => pattern.test(message));
 }
 
+function isDisallowedTask(message) {
+    return DISALLOWED_TASK_PATTERNS.some((pattern) => pattern.test(message));
+}
+
+function containsWord(haystack, needle) {
+    const escaped = needle.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    return new RegExp(`\\b${escaped}\\b`, "i").test(haystack);
+}
+
 export function isPortfolioQuestion(message, context) {
     const text = String(message || "").toLowerCase();
-    if (PORTFOLIO_INTENT_TERMS.some((term) => text.includes(term))) {
+    if (PORTFOLIO_INTENT_TERMS.some((term) => containsWord(text, term))) {
         return true;
     }
     const terms = text.match(/[a-z0-9#.+]{3,}/g) || [];
@@ -129,7 +138,7 @@ export function isPortfolioQuestion(message, context) {
         if (STOP_WORDS.has(term)) {
             return false;
         }
-        return context.sections.some((section) => `${section.name}\n${section.text}`.toLowerCase().includes(term));
+        return context.sections.some((section) => containsWord(`${section.name}\n${section.text}`, term));
     });
 }
 
@@ -144,7 +153,7 @@ export function validateRequest(body, context) {
     if (message.length > MAX_MESSAGE_LENGTH) {
         return { ok: false, error: `Message must be ${MAX_MESSAGE_LENGTH} characters or fewer.` };
     }
-    if (isPromptInjection(message)) {
+    if (isPromptInjection(message) || isDisallowedTask(message)) {
         return { ok: false, error: "I can only answer questions about Jean's portfolio, work, skills, or projects." };
     }
     if (context && !isPortfolioQuestion(message, context)) {
@@ -165,7 +174,7 @@ export function validateRequest(body, context) {
             history.push({ role: turn.role, content: content.slice(0, MAX_MESSAGE_LENGTH) });
         }
     }
-    const safeHistory = history.filter((turn) => !isPromptInjection(turn.content) && (!context || isPortfolioQuestion(turn.content, context)));
+    const safeHistory = history.filter((turn) => !isPromptInjection(turn.content) && !isDisallowedTask(turn.content) && (!context || isPortfolioQuestion(turn.content, context)));
     return { ok: true, message, history: safeHistory.slice(-MAX_HISTORY_TURNS * 2) };
 }
 

@@ -156,7 +156,7 @@ test("handler enforces method, rate limit, and input validation", async () => {
     const handler = createChatHandler({
         loadData: () => resume,
         callModel: async () => "unused",
-        rateLimiter: createRateLimiter({ max: 1, windowMs: 1_000, now: () => current }),
+        rateLimiter: createRateLimiter({ max: 2, windowMs: 1_000, now: () => current }),
         env: {}
     });
     const url = "https://example.com/api/chat";
