@@ -800,7 +800,6 @@ button {
 
 @media (max-width: 820px) {
     .site-header {
-        position: static;
         padding: 0.35rem 0.5rem 0;
     }
 
