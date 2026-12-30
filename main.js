@@ -389,6 +389,28 @@ function appendSources(node, sources) {
     node.append(list);
 }
 
+function initNav() {
+    const toggle = document.querySelector(".menu-toggle");
+    const nav = document.getElementById("site-nav");
+    if (!toggle || !nav) {
+        return;
+    }
+    const setOpen = (open) => {
+        toggle.setAttribute("aria-expanded", String(open));
+        toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        nav.classList.toggle("is-open", open);
+    };
+    toggle.addEventListener("click", () => setOpen(!nav.classList.contains("is-open")));
+    nav.querySelectorAll("a, button").forEach((link) => {
+        link.addEventListener("click", () => setOpen(false));
+    });
+    window.addEventListener("resize", () => {
+        if (window.innerWidth > 820) {
+            setOpen(false);
+        }
+    });
+}
+
 function initChat() {
     const form = document.getElementById("chat-form");
     const input = document.getElementById("chat-input");
@@ -460,5 +482,6 @@ function initChat() {
     });
 }
 
+initNav();
 initChat();
 load();
