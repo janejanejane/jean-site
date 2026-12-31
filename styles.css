@@ -8,7 +8,7 @@
     --copper: #d98c6a;
     --copper-soft: #f3d38a;
     --line: rgba(120, 110, 90, 0.18);
-    --radius: 16px;
+    --radius: 8px;
     --shadow: 0 10px 28px rgba(180, 140, 110, 0.12);
     --max-width: 1080px;
     --font-body: "PT Sans Caption", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -67,7 +67,7 @@ button {
     left: 1rem;
     z-index: 100;
     padding: 0.6rem 1rem;
-    border-radius: 0 0 10px 10px;
+    border-radius: var(--radius);
     background: #fffaf3;
     border: 1px solid var(--line);
     color: var(--ink);
@@ -88,7 +88,7 @@ button {
     max-width: var(--max-width);
     margin: 0 auto;
     border: 1px solid rgba(255, 255, 255, 0.8);
-    border-radius: 20px;
+    border-radius: var(--radius);
     background: rgba(255, 250, 243, 0.92);
     box-shadow: 0 10px 28px rgba(217, 163, 130, 0.12);
     backdrop-filter: blur(8px);
@@ -124,7 +124,7 @@ button {
     height: 44px;
     padding: 0;
     border: 1px solid rgba(120, 110, 90, 0.25);
-    border-radius: 10px;
+    border-radius: var(--radius);
     background: rgba(255, 250, 243, 0.9);
     color: var(--ink);
     cursor: pointer;
@@ -138,7 +138,7 @@ button {
     display: block;
     width: 18px;
     height: 2px;
-    border-radius: 2px;
+    border-radius: var(--radius);
     background: currentColor;
 }
 
@@ -183,16 +183,16 @@ button {
     margin: 0.75rem auto;
     padding: 0.75rem 1rem;
     border: 1px solid var(--line);
-    border-radius: 10px;
+    border-radius: var(--radius);
     background: var(--surface);
-    color: #7a3f35;
+    color: var(--ink);
 }
 
 .retry-button {
     margin-left: 0.5rem;
     padding: 0.3rem 0.75rem;
     border: 1px solid var(--copper);
-    border-radius: 8px;
+    border-radius: var(--radius);
     background: transparent;
     color: var(--copper);
     cursor: pointer;
@@ -209,7 +209,7 @@ button {
     max-width: var(--max-width);
     margin: 1.5rem auto;
     border: 1px solid rgba(255, 255, 255, 0.8);
-    border-radius: 24px;
+    border-radius: var(--radius);
     background: rgba(255, 250, 243, 0.94);
     box-shadow: var(--shadow);
 }
@@ -260,7 +260,7 @@ button {
     margin: 0;
     overflow: hidden;
     border: 1px solid #f0dbc9;
-    border-radius: 20px;
+    border-radius: var(--radius);
     background: #fff;
     box-shadow: 0 14px 30px rgba(217, 163, 130, 0.18);
     transform: rotate(1.5deg);
@@ -275,7 +275,7 @@ button {
     border-top: 1px solid #f0dbc9;
     background: #fff7ef;
     font-size: 0.75rem;
-    color: #8a7062;
+    color: var(--muted);
 }
 
 .eyebrow {
@@ -322,7 +322,7 @@ button {
     align-items: center;
     padding: 0.65rem 1.2rem;
     border: 1px solid var(--copper);
-    border-radius: 8px;
+    border-radius: var(--radius);
     background: transparent;
     color: var(--copper);
     font-family: var(--font-display);
@@ -401,7 +401,7 @@ button {
     height: 100%;
     margin: 0;
     border: 1px solid #eedfcc;
-    border-radius: 18px;
+    border-radius: var(--radius);
     background: #fffdf9;
 }
 
@@ -411,7 +411,7 @@ button {
 }
 
 .card__company {
-    color: #7a9c8a;
+    color: var(--sage);
     font-family: var(--font-pixel);
     font-size: 0.7rem;
     font-weight: 700;
@@ -428,7 +428,7 @@ button {
     flex: none;
     padding: 0.25rem 0.65rem;
     border: 1px solid #8a8b73;
-    border-radius: 999px;
+    border-radius: var(--radius);
     background: #e3d8ad;
     color: var(--ink);
     font-family: var(--font-pixel);
@@ -459,7 +459,7 @@ button {
 .chip {
     padding: 0.3rem 0.7rem;
     border: 1px solid #f0dcc7;
-    border-radius: 999px;
+    border-radius: var(--radius);
     background: #fff2e4;
     color: #8a6352;
     font-size: 0.82rem;
@@ -539,14 +539,14 @@ button {
     margin-top: 4px;
     overflow: hidden;
     border: 1px solid #eedfcc;
-    border-radius: 999px;
+    border-radius: var(--radius);
     background: #f7efe4;
 }
 
 .skill-bar__fill {
     height: 100%;
     background: linear-gradient(90deg, #9fceb9, #f3c6a6);
-    border-radius: 999px;
+    border-radius: var(--radius);
 }
 
 .skill-bar__detail,
@@ -579,10 +579,6 @@ button {
     gap: 1.5rem 2.5rem;
 }
 
-.section--contact .eyebrow {
-    color: var(--copper);
-}
-
 .contact-links {
     display: flex;
     flex-wrap: wrap;
@@ -599,14 +595,14 @@ button {
     display: inline-block;
     padding: 0.7rem 1.1rem;
     border: 1px solid #eedfcc;
-    border-radius: 999px;
+    border-radius: var(--radius);
     background: #fffaf3;
     color: var(--ink);
     font-family: var(--font-display);
     font-size: 1rem;
     font-weight: 400;
     text-decoration: none;
-    transition: transform 0.15s ease, background-color 0.15s ease;
+    transition: transform 0.15s ease, background-color 0.15s ease, color 0.15s ease;
 }
 
 .contact-link:hover {
@@ -623,7 +619,7 @@ button {
     margin: 1.25rem auto 2rem;
     padding: 0.5rem 0.75rem;
     border: 1px solid var(--line);
-    border-radius: 10px;
+    border-radius: var(--radius);
     background: var(--surface);
     color: var(--muted);
     font-size: 0.8rem;
@@ -644,7 +640,7 @@ button {
     z-index: 60;
     padding: 0.65rem 1.2rem;
     border: 1px solid #f0b89b;
-    border-radius: 8px;
+    border-radius: var(--radius);
     background: #f4c6a8;
     color: #6a4a3a;
     box-shadow: 0 6px 14px rgba(244, 198, 168, 0.45);
@@ -666,7 +662,7 @@ button {
     padding: 1.25rem;
     overflow: auto;
     border: 1px solid #eedfcc;
-    border-radius: 20px;
+    border-radius: var(--radius);
     background: #fffaf3;
     color: var(--ink);
     box-shadow: 0 24px 60px rgba(217, 163, 130, 0.25);
@@ -727,7 +723,7 @@ button {
     max-width: 85%;
     padding: 0.6rem 0.8rem;
     border: 1px solid var(--line);
-    border-radius: 10px;
+    border-radius: var(--radius);
     background: var(--bg);
     font-size: 0.9rem;
     white-space: pre-wrap;
@@ -735,7 +731,8 @@ button {
 
 .chat__message--user {
     justify-self: end;
-    background: #d9c58a;
+    background: #f4e2b8;
+    border-color: #ead8a4;
 }
 
 .chat__message--assistant {
@@ -754,7 +751,7 @@ button {
 .chat__sources li {
     padding: 0.15rem 0.45rem;
     border: 1px solid #cfe3d8;
-    border-radius: 999px;
+    border-radius: var(--radius);
     background: #edf7f2;
     color: #5f8575;
     font-size: 0.72rem;
@@ -785,7 +782,7 @@ button {
     min-width: 0;
     padding: 0.7rem 0.8rem;
     border: 1px solid var(--line);
-    border-radius: 8px;
+    border-radius: var(--radius);
     background: #fff;
     color: var(--ink);
     font-family: var(--font-body);
@@ -850,9 +847,11 @@ button {
     }
 
     .hero__body,
-    .section--contact__body,
-    .status-bar {
+    .section--contact__body {
         grid-template-columns: 1fr;
+    }
+
+    .status-bar {
         flex-direction: column;
         align-items: flex-start;
     }
@@ -868,10 +867,6 @@ button {
     .contact-link {
         flex: 1 1 10rem;
         text-align: center;
-    }
-
-    .status-bar {
-        align-items: stretch;
     }
 
     .hero__media {
